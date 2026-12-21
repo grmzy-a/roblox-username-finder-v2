@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>Roblox Username Finder</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#12121a;--panel2:#181821;--line:#292936;--muted:#9292a5;--text:#f5f5f7;--red:#ff405d;--green:#35d49a;--yellow:#f4c15d;--blue:#7d9cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#29101b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#ff405d,#a51d42);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 30px #ff405d33}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}.status{font-size:12px;color:var(--green);border:1px solid #245b49;border-radius:999px;padding:6px 10px}
+.hero{margin:26px 0 22px}.eyebrow{color:var(--red);font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:10px 0}
+.layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#15151e,#101017);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px #0003}.panel h3{margin:0 0 14px;font-size:16px}.field{display:grid;gap:7px;margin:12px 0}.field label,.label{font-size:12px;color:#b6b6c5;font-weight:700}.input,select,textarea{width:100%;border:1px solid #343442;background:#0c0c12;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;outline:none}.input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff405d20}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0;flex:1}.btn{border:1px solid #3a3a49;border-radius:10px;padding:10px 13px;background:#22222d;color:var(--text);font-weight:750;cursor:pointer;transition:.15s}.btn:hover{filter:brightness(1.18);transform:translateY(-1px)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#ff405d,#c62249);border-color:#ff526c}.green{background:#153c30;border-color:#28684f;color:#a8f5d5}.subtle{background:#171720}.btnline{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.hint{color:var(--muted);font-size:12px}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{font-size:13px;color:#c8c8d2}.checks input{accent-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.stat{background:#0d0d14;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:23px}.stat span{color:var(--muted);font-size:11px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid var(--line);background:#0d0d14;color:#bdbdca;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:12px;font-weight:750}.tab.active{border-color:#a32b45;color:#fff;background:#35131f}.results{display:grid;gap:7px;max-height:440px;overflow:auto}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0c0c12;border:1px solid #292936;border-radius:10px;padding:10px 12px}.item strong{overflow-wrap:anywhere}.pill{font-size:10px;font-weight:800;padding:4px 7px;border-radius:999px;white-space:nowrap}.available{color:#8cf0c5;background:#123629}.taken{color:#ff9baa;background:#401a25}.error{color:#ffe09b;background:#3a2e17}.empty{padding:32px 12px;text-align:center;color:var(--muted);border:1px dashed #333341;border-radius:12px}.progress{height:7px;background:#292936;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff405d,#ff9b73);transition:width .2s}.footer{color:#777789;font-size:11px;margin-top:18px}.danger-note{border-left:3px solid var(--yellow);padding:8px 11px;background:#30271555;color:#d7c69c;font-size:12px;border-radius:0 8px 8px 0;margin-top:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.wrap{padding:18px 12px 40px}.panel{padding:14px}.top{align-items:flex-start}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:20px}.row.stack{flex-direction:column}.row.stack>*{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">R</div><div><h1>ROBLOX USERNAME FINDER</h1><small>Verificador de nomes de usuário</small></div></div><div class="status" id="connection">● pronto para consultar</div></header>
+<section class="hero"><div class="eyebrow">USERNAME SCANNER</div><h2>Encontre seu próximo <span style="color:var(--red)">username.</span></h2><p>Gere ideias, verifique nomes e organize os resultados. A confirmação é feita pelo serviço de validação do Roblox; nomes podem mudar de status a qualquer momento.</p></section>
+<div class="layout">
+<section class="panel">
+<h3>01 — Configurar busca</h3>
+<div class="field"><label for="manual">Testar um nome específico</label><div class="row"><input id="manual" class="input" maxlength="20" placeholder="Digite um username"><button class="btn primary" id="checkOne">Verificar</button></div></div>
+<div class="field"><label for="prefix">Prefixo opcional para gerar nomes</label><input id="prefix" class="input" maxlength="12" placeholder="ex.: not, hold, cry"></div>
+<div class="row">
+<div class="field"><label for="length">Comprimento</label><select id="length"><option value="3">3 caracteres</option><option value="4">4 caracteres</option><option value="5" selected>5 caracteres</option><option value="6">6 caracteres</option><option value="7">7 caracteres</option><option value="8">8 caracteres</option><option value="9">9 caracteres</option><option value="10">10 caracteres</option><option value="11">11 caracteres</option><option value="12">12 caracteres</option></select></div>
+<div class="field"><label for="amount">Quantidade</label><select id="amount"><option>5</option><option selected>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></div>
+</div>
+<div class="field"><span class="label">Composição</span><div class="checks"><label><input type="checkbox" id="letters" checked> Letras</label><label><input type="checkbox" id="numbers"> Números</label><label><input type="checkbox" id="underscore"> Sublinhado</label></div></div>
+<div class="btnline"><button class="btn subtle" id="generate">Gerar ideias</button><button class="btn primary" id="start">Iniciar busca</button></div>
+<div class="btnline"><button class="btn" id="pause" disabled>Pausar</button><button class="btn" id="stop" disabled>Parar</button><button class="btn" id="clear">Limpar resultados</button></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="hint" id="progressText">Nenhuma busca em andamento.</div>
+<div class="danger-note">A consulta é limitada para evitar bloqueios. Se o Roblox responder com erro ou limite de requisições, o nome será colocado em “Erros”, nunca em “Disponíveis”.</div>
+</section>
+<section class="panel">
+<h3>02 — Resultados</h3>
+<div class="stats"><div class="stat"><b id="total">0</b><span>CONSULTADOS</span></div><div class="stat"><b id="availableCount" style="color:var(--green)">0</b><span>DISPONÍVEIS*</span></div><div class="stat"><b id="takenCount" style="color:var(--red)">0</b><span>OCUPADOS</span></div><div class="stat"><b id="errorCount" style="color:var(--yellow)">0</b><span>ERROS</span></div></div>
+<div class="tabs"><button class="tab active" data-tab="available">Disponíveis</button><button class="tab" data-tab="taken">Ocupados</button><button class="tab" data-tab="errors">Erros</button><button class="tab" data-tab="all">Todos</button></div>
+<div class="results" id="results"><div class="empty">Seus resultados aparecerão aqui.<br>Digite um nome ou gere uma lista para começar.</div></div>
+<div class="btnline"><button class="btn green" id="copyVisible">Copiar lista visível</button><button class="btn" id="export">Exportar TXT</button><button class="btn" id="history">Ver histórico</button></div>
+<div class="footer">*“Disponível” significa que a validação retornou código de sucesso naquele momento. Confirme no próprio Roblox antes de tentar criar a conta.</div>
+</section>
+</div>
+<div class="footer">Ferramenta independente, sem vínculo com a Roblox Corporation. Não solicita senha, cookie ou dados da sua conta.</div>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const state = {available:[],taken:[],errors:[],queue:[],running:false,paused:false,stop:false,tab:"available",checked:0,history:[]};
+const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
+const clean = s => String(s||"").trim();
+function validFormat(name){return /^[A-Za-z0-9_]{3,20}$/.test(name);}
+function allItems(){return [...state.available,...state.taken,...state.errors];}
+function update(){
+ $("total").textContent=state.checked;
+ $("availableCount").textContent=state.available.length;
+ $("takenCount").textContent=state.taken.length;
+ $("errorCount").textContent=state.errors.length;
+ const total=state.queue.length+state.checked;
+ const pct=total?Math.min(100,Math.round(state.checked/total*100)):0;
+ $("bar").style.width=pct+"%";
+ $("progressText").textContent=state.running?(state.paused?"Busca pausada.":`Verificando ${state.checked} de ${total}...`):state.checked?`Busca finalizada: ${state.checked} consulta(s).`:"Nenhuma busca em andamento.";
+ $("start").disabled=state.running;
+ $("pause").disabled=!state.running;
+ $("stop").disabled=!state.running;
+ $("pause").textContent=state.paused?"Continuar":"Pausar";
+ render();
+}
+function render(){
+ const box=$("results");
+ let items=state.tab==="all"?allItems():state[state.tab];
+ if(!items.length){box.innerHTML='<div class="empty">Ainda não há resultados nesta categoria.</div>';return;}
+ box.innerHTML="";
+ items.slice().reverse().forEach(item=>{
+  const row=document.createElement("div");row.className="item";
+  const name=document.createElement("strong");name.textContent=item.name;
+  const right=document.createElement("div");right.className="row";right.style.flex="0 0 auto";
+  const pill=document.createElement("span");pill.className="pill "+item.status;pillText(pill,item);
+  const copy=document.createElement("button");copy.className="btn";copy.textContent="Copiar";copy.style.padding="5px 8px";copy.onclick=()=>copyText(item.name);
+  right.append(pill,copy);row.append(name,right);box.append(row);
+ });
+}
+function pillText(el,item){el.textContent=item.status==="available"?"DISPONÍVEL":item.status==="taken"?"OCUPADO":"ERRO";}
+function addResult(name,status,message=""){
+ const target=state[status];
+ const item={name,status,message,time:new Date().toISOString()};
+ target.push(item);state.checked++;
+ try{state.history=JSON.parse(localStorage.getItem("ruf-history")||"[]");state.history.push(item);state.history=state.history.slice(-500);localStorage.setItem("ruf-history",JSON.stringify(state.history));}catch(e){}
+ update();
+}
+async function apiCheck(name){
+ const response=await fetch("/.netlify/functions/check-username",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:name})});
+ let data={};try{data=await response.json();}catch(e){throw new Error("Resposta inválida do servidor.");}
+ if(response.status===429)throw new Error("Limite de consultas atingido. Aguarde e tente novamente.");
+ if(!response.ok)throw new Error(data.error||"Falha no servidor ("+response.status+").");
+ if(typeof data.code!=="number")throw new Error("O Roblox retornou uma resposta não reconhecida.");
+ if(data.code===0)return {status:"available"};
+ if(data.code===1)return {status:"taken"};
+ return {status:"errors",message:data.message||("Código de validação "+data.code)};
+}
+async function check(name){
+ name=clean(name);
+ if(!validFormat(name)){addResult(name||"(vazio)","errors","Formato inválido: use 3 a 20 letras, números ou _");return;}
+ if(allItems().some(x=>x.name.toLowerCase()===name.toLowerCase()))return;
+ try{const result=await apiCheck(name);addResult(name,result.status,result.message||"");}
+ catch(err){addResult(name,"errors",err.message);$("connection").textContent="● consulta com erro";$("connection").style.color="var(--yellow)";}
+}
+async function runQueue(){
+ if(state.running)return;
+ state.running=true;state.paused=false;state.stop=false;$("connection").textContent="● consultando Roblox";$("connection").style.color="var(--green)";update();
+ while(state.queue.length&&!state.stop){
+  if(state.paused){await delay(200);continue;}
+  const name=state.queue.shift();
+  await check(name);
+  if(state.queue.length&&!state.stop)await delay(1400);
+ }
+ state.running=false;state.paused=false;state.stop=false;
+ $("connection").textContent="● pronto para consultar";$("connection").style.color="var(--green)";
+ update();
+}
+function makeNames(){
+ const len=Number($("length").value),amount=Number($("amount").value),prefix=clean($("prefix").value).replace(/[^a-zA-Z0-9_]/g,"");
+ let chars="";if($("letters").checked)chars+="abcdefghijklmnopqrstuvwxyz";if($("numbers").checked)chars+="0123456789";if($("underscore").checked)chars+="_";
+ if(!chars){alert("Selecione pelo menos uma composição.");return [];}
+ const out=new Set();let attempts=0;
+ while(out.size<amount&&attempts<amount*80){attempts++;let name=prefix.slice(0,len);while(name.length<len)name+=chars[Math.floor(Math.random()*chars.length)];if(name.length>=3&&validFormat(name))out.add(name);}
+ return [...out];
+}
+function copyText(text){if(!navigator.clipboard){alert("Cópia automática não disponível neste navegador.");return;}navigator.clipboard.writeText(text).then(()=>{$("connection").textContent="● copiado";setTimeout(()=>$("connection").textContent="● pronto para consultar",1400);}).catch(()=>alert("Não foi possível copiar."));}
+$("checkOne").onclick=async()=>{const name=clean($("manual").value);if(!name){alert("Digite um username.");return;}if(state.running){alert("Pare ou aguarde a busca atual.");return;}state.queue=[name];state.checked=0;state.available=[];state.taken=[];state.errors=[];runQueue();};
+$("generate").onclick=()=>{const names=makeNames();$("manual").value=names[0]||"";if(!names.length)return;state.queue=names;state.running=false;state.checked=0;state.available=[];state.taken=[];state.errors=[];update();$("progressText").textContent=`${names.length} ideias geradas. Clique em Iniciar busca.`;};
+$("start").onclick=()=>{if(!state.queue.length){const names=makeNames();if(!names.length)return;state.queue=names;state.checked=0;state.available=[];state.taken=[];state.errors=[];}runQueue();};
+$("pause").onclick=()=>{if(!state.running)return;state.paused=!state.paused;update();};
+$("stop").onclick=()=>{state.stop=true;state.paused=false;state.queue=[];update();};
+$("clear").onclick=()=>{if(state.running){alert("Pare a busca antes de limpar.");return;}state.available=[];state.taken=[];state.errors=[];state.checked=0;state.queue=[];update();};
+document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");state.tab=btn.dataset.tab;render();});
+$("copyVisible").onclick=()=>{const items=state.tab==="all"?allItems():state[state.tab];if(!items.length){alert("Não há nomes para copiar.");return;}copyText(items.map(x=>x.name).join("\n"));};
+$("export").onclick=()=>{const text=allItems().map(x=>`${x.name}\t${x.status.toUpperCase()}\t${x.message||""}`).join("\n");if(!text){alert("Não há resultados para exportar.");return;}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["USERNAME\tSTATUS\tOBSERVAÇÃO\n"+text],{type:"text/plain;charset=utf-8"}));a.download="roblox-username-results.txt";a.click();URL.revokeObjectURL(a.href);};
+$("history").onclick=()=>{try{const h=JSON.parse(localStorage.getItem("ruf-history")||"[]");if(!h.length){alert("O histórico está vazio.");return;}const recent=h.slice(-20).reverse().map(x=>`${x.name} — ${x.status}`).join("\n");alert("Últimas consultas:\n\n"+recent);}catch(e){alert("Não foi possível carregar o histórico.");}};
+$("manual").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkOne").click();});
+update();
+})();
+</script>
+</body></html>
