@@ -1,3 +1,4 @@
+
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
@@ -15,66 +16,100 @@ exports.handler = async (event) => {
   }
 
   let body;
+
   try {
     body = JSON.parse(event.body || "{}");
   } catch {
-    return reply(400, { error: "Corpo da solicitação inválido." });
+    return reply(400, { error: "Solicitação inválida." });
   }
 
-  const username = typeof body.username === "string" ? body.username.trim() : "";
+  const username =
+    typeof body.username === "string" ? body.username.trim() : "";
+
   if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
-    return reply(400, { error: "Username inválido. Use 3 a 20 letras, números ou sublinhado." });
+    return reply(400, { error: "Nome de usuário inválido." });
   }
+
+  const url = "https://auth.roblox.com/v1/usernames/validate";
+
+  const requestBody = JSON.stringify({
+    username,
+    birthday: "2000-01-01T00:00:00.000Z",
+    context: "Signup"
+  });
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => controller.abort(), 15000);
 
   try {
-    const upstream = await fetch("https://auth.roblox.com/v1/usernames/validate", {
+    const requestHeaders = {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+      "User-Agent": "Mozilla/5.0"
+    };
+
+    // Primeira tentativa: obter o token CSRF, se necessário.
+    let upstream = await fetch(url, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": "RobloxUsernameFinder/1.0"
-      },
-      body: JSON.stringify({
-        username,
-        birthday: "2000-01-01T00:00:00.000Z",
-        context: "Signup"
-      }),
+      headers: requestHeaders,
+      body: requestBody,
       signal: controller.signal
     });
 
-    const raw = await upstream.text();
-    let data;
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      return reply(502, { error: "O serviço do Roblox retornou uma resposta que não é JSON." });
+    // O Roblox pode responder 403 enviando o token no cabeçalho.
+    if (upstream.status === 403) {
+      const csrfToken = upstream.headers.get("x-csrf-token");
+
+      if (!csrfToken) {
+        return reply(502, {
+          error: "Roblox bloqueou a consulta e não forneceu o token de segurança."
+        });
+      }
+
+      // Segunda tentativa com o token recebido.
+      upstream = await fetch(url, {
+        method: "POST",
+        headers: {
+          ...requestHeaders,
+          "x-csrf-token": csrfToken
+        },
+        body: requestBody,
+        signal: controller.signal
+      });
     }
 
     if (upstream.status === 429) {
-      return reply(429, { error: "O Roblox limitou temporariamente as consultas. Aguarde antes de tentar novamente." });
+      return reply(429, {
+        error: "Roblox limitou as consultas. Aguarde um pouco."
+      });
     }
 
     if (!upstream.ok) {
-      return reply(502, { error: `O Roblox respondeu com status ${upstream.status}. Tente novamente mais tarde.` });
+      return reply(502, {
+        error: `Roblox respondeu com status ${upstream.status}.`
+      });
     }
 
-    if (!data || typeof data.code !== "number") {
-      return reply(502, { error: "Resposta do Roblox sem código de validação reconhecido." });
+    const data = await upstream.json();
+
+    if (typeof data.code !== "number") {
+      return reply(502, {
+        error: "Resposta inesperada do Roblox."
+      });
     }
 
     return reply(200, {
+      username,
       code: data.code,
-      message: typeof data.message === "string" ? data.message : "",
-      available: data.code === 0,
-      username
+      message: data.message || "",
+      available: data.code === 0
     });
+
   } catch (error) {
-    const timedOut = error && error.name === "AbortError";
     return reply(502, {
-      error: timedOut ? "A consulta ao Roblox excedeu o tempo limite." : "Não foi possível alcançar o serviço do Roblox."
+      error: error.name === "AbortError"
+        ? "A consulta demorou demais."
+        : "Não foi possível alcançar o serviço do Roblox."
     });
   } finally {
     clearTimeout(timeout);
